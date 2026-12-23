@@ -7,7 +7,10 @@
 // (seat 1 wins equal bids, so it can afford to sit a little higher; seat 2
 // stays lower to beat a matching seat-1 bid), and rises further when the
 // capacity left is scarce against the orders still to come, rationing the
-// remaining units. The share never exceeds 50 percent, so every bid is
+// remaining units. That scarcity premium only applies while another order
+// follows this one: on the final order there is nothing left to ration
+// for, so the premium drops and the bid sits lower and more competitive.
+// The share never exceeds 50 percent, so every bid is
 // strictly above cost, never above the ceiling, and keeps at least one
 // point of profit while staying below the midpoint of the room. No random
 // numbers, no clock: the same input always yields the same bytes.
@@ -29,10 +32,15 @@ function decide(order, size, ceiling, capacity, seat) {
   if (seat === 1) {
     pct += 10;
   }
-  if (capacity <= 2 * size) {
-    pct += 20;
-  } else if (capacity < ordersLeft) {
-    pct += 10;
+  // Scarcity premium: ration the remaining capacity only while another
+  // order follows. On the final order (ordersLeft 1) unused capacity is
+  // worthless, so the premium is dropped for a lower, sharper bid.
+  if (ordersLeft > 1) {
+    if (capacity <= 2 * size) {
+      pct += 20;
+    } else if (capacity < ordersLeft) {
+      pct += 10;
+    }
   }
   if (pct > 50) {
     pct = 50;

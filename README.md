@@ -19,7 +19,10 @@ ceiling. The share starts at 20 percent of the room, rises by 10 from seat 1
 (seat 1 wins equal bids, so it can afford to sit a little higher, while
 seat 2 stays lower to beat a matching seat-1 bid), and rises further when
 the capacity left is scarce against the orders still to come, rationing the
-remaining units. The share never exceeds 50 percent, so every bid is
+remaining units. That scarcity premium only applies while another order
+follows: on the final order there is nothing left to ration for, so the
+premium drops and the bid sits lower and more competitive. The share never
+exceeds 50 percent, so every bid is
 strictly above cost, never above the ceiling, keeps at least one point of
 profit, and stays below the midpoint of the room. No random numbers and no
 clock: the same input always yields the same bytes.
